@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수원산 Archive</title>
+  <link rel="stylesheet" href="Archive/css/common.css" />
+  <link rel="stylesheet" href="Archive/css/layout.css" />
+  <link rel="stylesheet" href="Archive/css/login.css" />
+  <link rel="stylesheet" href="Archive/css/board.css" />
+  <link rel="stylesheet" href="Archive/css/comment.css" />
+  <link rel="stylesheet" href="Archive/css/profile.css" />
+  <link rel="stylesheet" href="Archive/css/admin.css" />
+  <link rel="stylesheet" href="Archive/css/notification.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <aside class="sidebar">
+      <div class="sidebar__title">수원산 Archive</div>
+      <div class="sidebar__divider"></div>
+      <div class="profile">
+        <div class="profile__avatar" id="sidebarAvatar"></div>
+        <div class="profile__info">
+          <div class="profile__name" id="sidebarNickname">Guest</div>
+          <div class="profile__last" id="sidebarLastLogin">최근 접속: -</div>
+        </div>
+      </div>
+      <div class="sidebar__divider"></div>
+      <nav class="menu">
+        <button class="menu__section" data-toggle="menu-board"><span class="menu__icon">📋</span>게시판</button>
+        <div class="menu__items" id="menu-board">
+          <button class="menu__item" data-route="board"><span class="menu__icon">🧾</span>게시판</button>
+          <button class="menu__item" data-route="notice"><span class="menu__icon">📢</span>공지사항</button>
+          <button class="menu__item" data-route="notifications"><span class="menu__icon">🔔</span>알림</button>
+        </div>
+        <button class="menu__section" data-toggle="menu-admin"><span class="menu__icon">🛡️</span>관리자</button>
+        <div class="menu__items" id="menu-admin">
+          <button class="menu__item" data-route="admin-approval"><span class="menu__icon">✅</span>회원가입 승인</button>
+          <button class="menu__item" data-route="admin-users"><span class="menu__icon">👥</span>회원목록</button>
+          <button class="menu__item" data-route="admin-backup"><span class="menu__icon">💾</span>백업/복원</button>
+        </div>
+        <div class="menu__footer">
+          <button class="menu__item" data-route="profile"><span class="menu__icon">🙍</span>프로필</button>
+          <button class="menu__item" id="logoutBtn"><span class="menu__icon">🚪</span>로그아웃</button>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="main__header">
+        <h1 id="viewTitle">게시판</h1>
+        <div class="main__breadcrumb" id="breadcrumb">Home / 게시판</div>
+      </header>
+
+      <section id="view-login" class="view">
+        <div class="login">
+          <div class="login__panel">
+            <h2>로그인</h2>
+            <label>ID</label>
+            <input id="loginId" type="text" />
+            <label>PW</label>
+            <input id="loginPw" type="password" />
+            <div class="login__actions">
+              <button id="loginBtn" class="btn primary">로그인</button>
+              <button id="goSignupBtn" class="btn primary">회원가입</button>
+            </div>
+            <div id="loginMsg" class="form-msg"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-signup" class="view">
+        <div class="login">
+          <div class="login__panel">
+            <h2>회원가입</h2>
+            <label>ID (6+)</label>
+            <input id="signupId" type="text" />
+            <label>PW (8+)</label>
+            <input id="signupPw" type="password" />
+            <label>닉네임</label>
+            <input id="signupNick" type="text" />
+            <label>이름 (3자)</label>
+            <input id="signupName" type="text" />
+            <label>군번</label>
+            <input id="signupService" type="text" />
+            <label>특별코드 (있을 경우)</label>
+            <input id="signupAdminCode" type="password" />
+            <button id="signupBtn" class="btn primary">회원가입 신청</button>
+            <button id="backToLoginBtn" class="btn">로그인으로</button>
+            <div id="signupMsg" class="form-msg"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-board" class="view">
+        <div class="board__controls">
+          <select id="filterCategory"></select>
+          <select id="searchType">
+            <option value="title">제목</option>
+            <option value="writer">작성자</option>
+          </select>
+          <input id="searchKeyword" type="text" placeholder="검색" />
+          <select id="sortType">
+            <option value="category">카테고리별</option>
+            <option value="latest">최신순</option>
+            <option value="views">조회수순</option>
+            <option value="likes">좋아요순</option>
+          </select>
+          <select id="pageSize">
+            <option value="15">15</option>
+            <option value="30">30</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+        </div>
+        <table class="board__table">
+          <thead>
+            <tr>
+              <th>번호</th>
+              <th>카테고리</th>
+              <th>제목</th>
+              <th>작성자</th>
+              <th>작성시간</th>
+              <th>좋아요</th>
+              <th>댓글수</th>
+              <th>조회수</th>
+            </tr>
+          </thead>
+          <tbody id="boardList"></tbody>
+        </table>
+        <div id="boardProfileTab" class="board-profile-tab hidden"></div>
+        <div class="board__pagination">
+          <button id="prevPage" class="btn">이전</button>
+          <div id="pageNumbers"></div>
+          <button id="nextPage" class="btn">다음</button>
+          <button id="createPostBtn" class="btn primary">작성</button>
+        </div>
+        <div class="board__footer">made by suwonsan</div>
+      </section>
+
+      <section id="view-post" class="view">
+        <div id="postContainer"></div>
+      </section>
+
+      <section id="view-user-profile" class="view">
+        <div class="profile-view public-profile" id="publicProfile"></div>
+      </section>
+
+      <section id="view-profile" class="view">
+        <div class="profile-view">
+          <h2>프로필</h2>
+          <div class="profile-view__summary" id="profileSummary"></div>
+          <div class="profile-view__divider"></div>
+          <div class="profile-view__section">
+            <div class="profile-view__section-header">
+              <h3 class="profile-view__section-title">프로필 사진</h3>
+            </div>
+            <div class="profile-view__avatar-row">
+              <div class="profile-view__avatar" id="profileAvatar"></div>
+              <div class="profile-view__avatar-actions">
+                <input type="file" id="profileImageInput" />
+                <button id="saveProfileImage" class="btn">사진 변경</button>
+              </div>
+            </div>
+          </div>
+          <div class="profile-view__divider"></div>
+          <div class="profile-view__lists">
+            <div class="profile-view__list-card">
+              <h3>내가 쓴 글</h3>
+              <div class="profile-list__head">
+                <span>제목</span>
+                <span>좋아요수</span>
+                <span>조회수</span>
+                <span>작성시간</span>
+              </div>
+              <ul id="myPosts"></ul>
+            </div>
+            <div class="profile-view__list-card">
+              <h3>내가 쓴 댓글</h3>
+              <div class="profile-list__head">
+                <span>제목</span>
+                <span>작성 댓글</span>
+                <span>좋아요 수</span>
+                <span>작성시간</span>
+              </div>
+              <ul id="myComments"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-notifications" class="view">
+        <div class="notifications">
+          <h2>알림</h2>
+          <ul id="notificationList"></ul>
+        </div>
+      </section>
+
+      <section id="view-admin" class="view">
+        <div class="admin">
+          <div id="adminApproval" class="admin__panel"></div>
+          <div id="adminUsers" class="admin__panel"></div>
+          <div id="adminBackup" class="admin__panel"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="Archive/js/util.js"></script>
+  <script src="Archive/js/storage.js"></script>
+  <script src="Archive/js/auth.js"></script>
+  <script src="Archive/js/profile.js"></script>
+  <script src="Archive/js/board.js"></script>
+  <script src="Archive/js/post.js"></script>
+  <script src="Archive/js/comment.js"></script>
+  <script src="Archive/js/reaction.js"></script>
+  <script src="Archive/js/notification.js"></script>
+  <script src="Archive/js/admin.js"></script>
+  <script src="Archive/js/backup.js"></script>
+</body>
+</html>

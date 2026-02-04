@@ -1,0 +1,65 @@
+.comment {
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background: #ffffff;
+}
+
+.comment + .comment {
+  margin-top: 8px;
+  border-top: 2px solid #cbd5e1;
+}
+
+.comment__children .comment {
+  background: #f9fafb;
+}
+
+.comment__meta {
+  font-size: 12px;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.comment__meta-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  background-size: cover;
+  background-position: center;
+  display: inline-block;
+  border: 0.5px solid #111827;
+}
+
+.comment__body {
+  margin-top: 6px;
+  white-space: pre-wrap;
+}
+
+.comment__children {
+  margin-left: 20px;
+  margin-top: 8px;
+}
+
+.comment-form textarea,
+.comment__reply textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  margin-top: 6px;
+}
+
+.comment__actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.comment__reply {
+  margin-top: 8px;
+}

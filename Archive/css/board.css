@@ -1,0 +1,243 @@
+.board__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+  justify-content: flex-start;
+}
+
+#createPostBtn {
+  margin-left: auto;
+}
+
+.board__controls select,
+.board__controls input {
+  padding: 7px 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+}
+
+.board__table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e5e7eb;
+}
+
+.board__table th,
+.board__table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+.board__table th {
+  background: #f1f5f9;
+  text-align: left;
+  font-weight: 600;
+  color: #1f2937;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.board__table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.board__table tbody tr:hover {
+  background: #eef2ff;
+}
+
+.board__table td.title {
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.board__writer {
+  background: none;
+  border: none;
+  color: #1d4ed8;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.board-profile-tab {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.board__num {
+  position: relative;
+  padding-left: 56px;
+}
+
+.board__num-text {
+  display: inline-block;
+}
+
+.badge-new {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.board__pagination {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.board__pagination .btn {
+  background: #ffffff;
+  color: #111827;
+  border-color: #d0d5dd;
+}
+
+.board__pagination .btn:not(.primary) {
+  background: #ffffff;
+  color: #111827;
+  border-color: #d0d5dd;
+}
+
+.board__pagination .btn.primary {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+#prevPage,
+#nextPage {
+  background: #111827;
+  color: #ffffff;
+  border-color: #111827;
+}
+
+.board__footer {
+  margin-top: 16px;
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.post,
+.post-edit {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.post__meta {
+  color: #6b7280;
+  font-size: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.post__category-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #e5e7eb;
+  color: #111827;
+  font-size: inherit;
+  font-weight: inherit;
+  margin-right: 6px;
+}
+
+.post__meta-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  background-size: cover;
+  background-position: center;
+  display: inline-block;
+  border: 0.5px solid #111827;
+}
+
+.writer-link {
+  background: none;
+  border: none;
+  color: #1d4ed8;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.post-profile-tab {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.post__body {
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.post__images img {
+  max-width: 100%;
+  margin-top: 8px;
+  border-radius: 8px;
+}
+
+.post__body img {
+  max-width: 100%;
+  display: block;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+
+.post__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.post-edit input,
+.post-edit textarea,
+.post-edit select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.post-inline {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}

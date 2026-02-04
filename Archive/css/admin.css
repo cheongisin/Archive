@@ -1,0 +1,164 @@
+.admin {
+  display: grid;
+  gap: 16px;
+}
+
+.admin__panel {
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e5e7eb;
+}
+
+.admin__backup {
+  display: grid;
+  gap: 16px;
+}
+
+.admin__backup-section {
+  border: 1px solid #eef2f6;
+  padding: 12px;
+  border-radius: 10px;
+  display: grid;
+  gap: 10px;
+}
+
+.admin__backup-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.admin__backup-sub {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.admin__backup-list {
+  display: grid;
+  gap: 8px;
+}
+
+.admin__backup-item {
+  border: 1px solid #eef2f6;
+  border-radius: 8px;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin__backup-index {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #eef2ff;
+  color: #1d4ed8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin__backup-info {
+  display: grid;
+  gap: 4px;
+}
+
+.admin__backup-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.admin__backup-actions .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin__backup-meta {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.admin__backup-hint {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.admin__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.admin__row + .admin__row {
+  margin-top: 6px;
+}
+
+.admin__row:hover {
+  background: #eef2ff;
+}
+
+.admin__list--table {
+  display: grid;
+  gap: 8px;
+}
+
+.admin__row--head {
+  background: #f1f5f9;
+  font-weight: 600;
+}
+
+.admin__row--body {
+  display: grid;
+  grid-template-columns: 60px 1fr 1fr 1fr 1fr 120px 120px;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin__row--head {
+  display: grid;
+  grid-template-columns: 60px 1fr 1fr 1fr 1fr 120px 120px;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin__row--approval {
+  grid-template-columns: 60px 1fr 1fr 1fr 1fr 160px;
+}
+
+.admin__cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin__role {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #d0d5dd;
+  margin-right: 6px;
+}
+
+.admin__role-label {
+  display: inline-flex;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #111827;
+  color: #ffffff;
+  font-size: 12px;
+}
