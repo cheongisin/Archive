@@ -133,11 +133,13 @@ App.post = {
   openCreate() {
     App.router.show("post");
     const container = App.util.qs("#postContainer");
+    const isNoticeMode = App.state.route === "notice" || App.state.board.category === "공지";
+    const categories = isNoticeMode ? ["공지"] : this.getWritableCategories();
     container.innerHTML = `
       <div class="post-edit">
         <h2>새 글 작성</h2>
         <label>카테고리</label>
-        <select id="postCategory">${this.getWritableCategories().map((c) => `<option value="${c}">${c}</option>`).join("")}</select>
+        <select id="postCategory">${categories.map((c) => `<option value="${c}">${c}</option>`).join("")}</select>
         <label>제목</label>
         <input id="postTitle" type="text" />
         <label>내용</label>
@@ -162,6 +164,13 @@ App.post = {
       const textarea = App.util.qs("#postContent");
       this.insertInlineImages(files, textarea);
     });
+    if (isNoticeMode) {
+      const select = App.util.qs("#postCategory");
+      if (select) {
+        select.value = "공지";
+        select.disabled = true;
+      }
+    }
   },
   openEdit(postId) {
     const post = App.storage.getPosts().find((p) => p.id === postId);

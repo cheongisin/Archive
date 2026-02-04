@@ -48,6 +48,19 @@
   background: #f8fafc;
 }
 
+.board__table tbody tr.board__row--notice {
+  background: #fee2e2;
+}
+
+.board__table tbody tr.board__row--notice:hover {
+  background: #fecaca;
+}
+
+.board__num-text--notice {
+  font-weight: 700;
+  color: #b91c1c;
+}
+
 .board__table tbody tr:hover {
   background: #eef2ff;
 }

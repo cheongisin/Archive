@@ -49,13 +49,35 @@ App.board = {
     const userId = App.state.currentUser?.id;
     const userViews = userId ? (views[userId] || {}) : {};
     const commentsByPost = App.storage.getComments();
-    const filtered = this.applyFilters(posts);
+    const noticePosts = posts.filter((p) => p.category === "공지").sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    const pinnedNotice = (App.state.route === "board" && App.state.board.category === "전체") ? noticePosts[0] : null;
+    let filtered = this.applyFilters(posts);
+    if (pinnedNotice) filtered = filtered.filter((p) => p.id !== pinnedNotice.id);
     const { items, page, totalPages } = App.util.paginate(filtered, App.state.board.page, App.state.board.pageSize);
     App.state.board.page = page;
     const startIndex = (page - 1) * App.state.board.pageSize;
 
     const tbody = App.util.qs("#boardList");
-    tbody.innerHTML = items
+    const pinnedRow = pinnedNotice
+      ? (() => {
+          const writerLabel = App.util.escapeHtml(App.admin.formatWriter(pinnedNotice.writerNickname, pinnedNotice.writerId));
+          const commentCount = this.countComments(commentsByPost[pinnedNotice.id] || []);
+          return `<tr class="board__row--notice" data-post="${pinnedNotice.id}">
+            <td class="board__num">
+              <span class="board__num-text board__num-text--notice">공지사항</span>
+            </td>
+            <td>${pinnedNotice.category}</td>
+            <td class="title">${App.util.escapeHtml(pinnedNotice.title)}</td>
+            <td><button class="board__writer" type="button" data-user="${pinnedNotice.writerId}">${writerLabel}</button></td>
+            <td>${App.util.formatDate(pinnedNotice.createdAt)}</td>
+            <td>${pinnedNotice.likes}</td>
+            <td>${commentCount}</td>
+            <td>${pinnedNotice.views}</td>
+          </tr>`;
+        })()
+      : "";
+
+    const rows = items
       .map((post, idx) => {
         const writerLabel = App.util.escapeHtml(App.admin.formatWriter(post.writerNickname, post.writerId));
         const isUnread = userId && !userViews[post.id];
@@ -75,6 +97,15 @@ App.board = {
         </tr>`;
       })
       .join("");
+
+    tbody.innerHTML = `${pinnedRow}${rows}`;
+
+    const createBtn = App.util.qs("#createPostBtn");
+    if (createBtn) {
+      const canNoticeWrite = App.state.currentUser && (App.state.currentUser.role === "admin" || App.state.currentUser.role === "subadmin");
+      const hide = App.state.route === "notice" && !canNoticeWrite;
+      createBtn.classList.toggle("hidden", hide);
+    }
 
     App.util.qsa("#boardList tr").forEach((row) => {
       row.addEventListener("click", () => {
